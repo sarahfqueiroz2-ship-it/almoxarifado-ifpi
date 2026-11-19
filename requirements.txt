@@ -1,1 +1,7 @@
-Django>=5.0,<5.1
+asgiref==3.13.0
+dj-database-url==3.1.2
+Django==5.1.15
+gunicorn==27.0.1
+psycopg2-binary==2.9.13
+sqlparse==0.6.1
+whitenoise==6.12.0
