@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Meus pedidos{% endblock %}
+{% block content %}
+<h2>Meus pedidos</h2>
+<p class="muted">Você vê apenas os pedidos feitos pela sua conta.</p>
+
+{% if pedidos %}
+<table>
+  <thead>
+    <tr><th>Data</th><th>Material</th><th>Qtd.</th><th>Status</th><th>Detalhes</th></tr>
+  </thead>
+  <tbody>
+  {% for p in pedidos %}
+    <tr>
+      <td data-label="Data">{{ p.criado_em|date:"d/m/Y H:i" }}</td>
+      <td data-label="Material">{{ p.material.nome }}</td>
+      <td data-label="Qtd.">{{ p.quantidade }}</td>
+      <td data-label="Status">
+        {% if p.status == "pendente" %}<span class="muted">Pendente</span>
+        {% elif p.status == "atendido" %}<span class="badge-disp">Atendido</span>
+        {% else %}<span class="badge-zero">Recusado</span>{% endif %}
+      </td>
+      <td data-label="Detalhes">
+        {% if p.status == "recusado" %}<span class="muted">Motivo: {{ p.motivo_recusa }}</span>
+        {% elif p.status == "atendido" %}<span class="muted">Por {{ p.decidido_por.username }} em {{ p.decidido_em|date:"d/m/Y H:i" }}</span>
+        {% else %}<span class="muted">Aguardando análise</span>{% endif %}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+  <p class="muted">Você ainda não fez pedidos. <a href="{% url 'catalogo' %}">Ir ao catálogo</a>.</p>
+{% endif %}
+{% endblock %}

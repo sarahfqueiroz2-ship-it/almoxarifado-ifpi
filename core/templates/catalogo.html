@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Catálogo · Almoxarifado{% endblock %}
+{% block content %}
+<h2>Catálogo de materiais</h2>
+
+<form method="get" class="search-bar">
+  <input type="text" name="q" value="{{ request.GET.q }}" placeholder="Buscar por nome ou código…">
+  <button class="btn btn-primary" type="submit">Buscar</button>
+  {% if request.GET.q %}<a class="btn btn-secondary" href="{% url 'catalogo' %}">Limpar</a>{% endif %}
+</form>
+
+{% if materiais %}
+<table>
+  <thead>
+    <tr><th>Código</th><th>Nome</th><th>Categoria</th><th>Unidade</th><th>Saldo</th><th>Status</th><th></th></tr>
+  </thead>
+  <tbody>
+  {% for m in materiais %}
+    <tr>
+      <td data-label="Código">{{ m.codigo }}</td>
+      <td data-label="Nome">{{ m.nome }}</td>
+      <td data-label="Categoria">{{ m.categoria }}</td>
+      <td data-label="Unidade">{{ m.unidade }}</td>
+      <td data-label="Saldo">{{ m.saldo }}</td>
+      <td data-label="Status">
+        {% if m.disponivel %}<span class="badge-disp">Disponível</span>
+        {% else %}<span class="badge-zero">Sem estoque</span>{% endif %}
+      </td>
+      <td data-label="Ação">
+        {% if m.disponivel %}
+          <a class="btn btn-primary" href="{% url 'novo_pedido' %}?material={{ m.pk }}">Solicitar</a>
+        {% else %}
+          <span class="muted">Indisponível</span>
+        {% endif %}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+  <p class="muted">Nenhum material encontrado{% if request.GET.q %} para “{{ request.GET.q }}”{% endif %}.</p>
+{% endif %}
+{% endblock %}

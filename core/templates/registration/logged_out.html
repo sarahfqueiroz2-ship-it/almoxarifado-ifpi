@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block title %}Saiu do sistema{% endblock %}
+
+{% block content %}
+  <h2>Você saiu do sistema</h2>
+  <p>Obrigado por usar o Almoxarifado do IFPI.</p>
+  <p><a href="{% url 'login' %}" class="btn btn-primary">Entrar novamente</a></p>
+{% endblock %}

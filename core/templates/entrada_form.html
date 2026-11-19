@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Registrar entrada{% endblock %}
+{% block content %}
+<h2>Registrar entrada de material</h2>
+<p class="muted">A quantidade deve ser positiva. O saldo é atualizado automaticamente.</p>
+<form method="post" novalidate>
+  {% csrf_token %}
+  {% for field in form %}
+    <p>
+      <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+      {{ field }}
+      {% if field.errors %}<span class="msg-error">{{ field.errors|striptags }}</span>{% endif %}
+    </p>
+  {% endfor %}
+  <button class="btn btn-primary" type="submit">Registrar entrada</button>
+  <a class="btn btn-secondary" href="{% url 'catalogo' %}">Cancelar</a>
+</form>
+{% endblock %}

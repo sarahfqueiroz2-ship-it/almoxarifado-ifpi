@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Novo pedido{% endblock %}
+{% block content %}
+<h2>Novo pedido</h2>
+
+<form method="post" novalidate>
+  {% csrf_token %}
+  {% if form.non_field_errors %}<div class="msg msg-error">{{ form.non_field_errors }}</div>{% endif %}
+
+  {% for field in form %}
+    <p>
+      <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+      {{ field }}
+      {% if field.errors %}<span class="msg-error">{{ field.errors|striptags }}</span>{% endif %}
+      {% if field.help_text %}<span class="muted">{{ field.help_text }}</span>{% endif %}
+    </p>
+  {% endfor %}
+
+  <button class="btn btn-primary" type="submit">Enviar pedido</button>
+  <a class="btn btn-secondary" href="{% url 'catalogo' %}">Cancelar</a>
+</form>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Painel da gerência{% endblock %}
+{% block content %}
+<h2>Pedidos pendentes</h2>
+<p class="muted">Atenda ou recuse. A baixa de saldo só ocorre no atendimento.</p>
+
+{% if pendentes %}
+<table>
+  <thead>
+    <tr><th>Data</th><th>Solicitante</th><th>Setor</th><th>Material</th><th>Qtd.</th><th>Justificativa</th><th>Ações</th></tr>
+  </thead>
+  <tbody>
+  {% for p in pendentes %}
+    <tr>
+      <td data-label="Data">{{ p.criado_em|date:"d/m/Y H:i" }}</td>
+      <td data-label="Solicitante">{{ p.solicitante.username }}</td>
+      <td data-label="Setor">{{ p.setor.nome }}</td>
+      <td data-label="Material">{{ p.material.nome }} <span class="muted">(saldo {{ p.material.saldo }})</span></td>
+      <td data-label="Qtd.">{{ p.quantidade }}</td>
+      <td data-label="Justificativa">{{ p.justificativa|truncatechars:80 }}</td>
+      <td data-label="Ações" class="actions">
+        <form method="post" action="{% url 'atender_pedido' p.pk %}" style="display:inline">
+          {% csrf_token %}
+          <button class="btn btn-primary" type="submit">Atender</button>
+        </form>
+        <form method="post" action="{% url 'recusar_pedido' p.pk %}" style="display:inline">
+          {% csrf_token %}
+          <input type="text" name="motivo" placeholder="Motivo da recusa" required
+                 style="width:180px; display:inline-block;">
+          <button class="btn btn-danger" type="submit">Recusar</button>
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+  <p class="muted">Nenhum pedido pendente no momento.</p>
+{% endif %}
+{% endblock %}
