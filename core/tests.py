@@ -7,7 +7,7 @@ from .services import registrar_entrada, atender_pedido, recusar_pedido, SaldoIn
 
 
 class DemonstracaoTests(TestCase):
-    """Espelha o roteiro da demonstração obrigatória (6 passos)."""
+    
 
     def setUp(self):
         self.ti = Setor.objects.create(nome="TI")
@@ -123,7 +123,7 @@ class DemonstracaoTests(TestCase):
         resp = c.post(reverse("entrada_nova"), {"material": self.papel.pk, "quantidade": 5})
         self.assertEqual(resp.status_code, 403)
 
-    # Extra: baixa única
+    # baixa única
     def test_atendimento_nao_duplica_baixa(self):
         registrar_entrada(self.papel, 3, self.gerente)
         p = Pedido.objects.create(solicitante=self.joao, setor=self.ti, material=self.papel, quantidade=1, justificativa="x")
@@ -133,7 +133,7 @@ class DemonstracaoTests(TestCase):
         self.papel.refresh_from_db()
         self.assertEqual(self.papel.saldo, 2)
 
-    # Extra: recusa exige motivo
+    # recusar exige motivo
     def test_recusa_exige_motivo(self):
         p = Pedido.objects.create(solicitante=self.joao, setor=self.ti, material=self.papel, quantidade=1, justificativa="x")
         with self.assertRaises(ValueError):
