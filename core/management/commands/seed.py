@@ -28,7 +28,7 @@ class Command(BaseCommand):
             codigo="PAP-A4", defaults={"nome": "Resma de papel A4", "categoria": "Papelaria",
                                        "unidade": "resma", "saldo": 0}
         )
-        # entrada inicial de 1 unidade (passo 1 da demonstração)
+       
         if material.entradas.count() == 0:
             registrar_entrada(material, 1, gerente)
 
