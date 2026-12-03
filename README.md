@@ -3,10 +3,11 @@
 Sistema web em **Python + Django + SQLite** para controle de estoque, pedidos e entregas do almoxarifado.
 
 ## Integrantes
-- Nome 1 — matrícula
-- Nome 2 — matrícula
-- Nome 3 — matrícula
-- Nome 4 — matrícula
+- Sarah Fernandes Queiróz
+- Ana Luiza Sena Meneses
+- Pamela Mickaelle de Sousa Costa
+- Auriléia de Oliveira Pereira
+- João Renato Melo Brito
 
 ## Tecnologias
 - Python 3.10+
