@@ -9,9 +9,7 @@ DEBUG = os.environ.get("DEBUG", "False") == "True"
 SECRET_KEY = os.environ.get("SECRET_KEY", "sua-chave-local-insegura")
 ALLOWED_HOSTS = ["*"] # O Render gerencia o domínio, mas isso libera o acesso.
 
-# ---------------------------------------------------------------
 # Aplicações
-# ---------------------------------------------------------------
 INSTALLED_APPS = [
     "django.contrib.admin",
     "django.contrib.auth",
@@ -22,9 +20,7 @@ INSTALLED_APPS = [
     "core",
 ]
 
-# ---------------------------------------------------------------
 # Middleware (obrigatório para admin/auth/messages)
-# ---------------------------------------------------------------
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
@@ -38,9 +34,7 @@ MIDDLEWARE = [
 
 ROOT_URLCONF = "almoxarifado.urls"
 
-# ---------------------------------------------------------------
 # Templates (obrigatório para admin)
-# ---------------------------------------------------------------
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
@@ -59,9 +53,7 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "almoxarifado.wsgi.application"
 
-# ---------------------------------------------------------------
-# Banco de dados — SQLite
-# ---------------------------------------------------------------
+# Banco de dados 
 DATABASES = {
     "default": dj_database_url.config(
         default="sqlite:///" + str(BASE_DIR / "db.sqlite3"),
@@ -69,9 +61,7 @@ DATABASES = {
     )
 }
 
-# ---------------------------------------------------------------
 # Validação de senha
-# ---------------------------------------------------------------
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
     {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},
@@ -79,27 +69,23 @@ AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
 ]
 
-# ---------------------------------------------------------------
+
 # Internacionalização
-# ---------------------------------------------------------------
 LANGUAGE_CODE = "pt-br"
-TIME_ZONE = "America/Fortaleza"   # troque para America/Sao_Paulo se preferir
+TIME_ZONE = "America/Fortaleza"   
 USE_I18N = True
 USE_TZ = True
 
-# ---------------------------------------------------------------
+
 # Arquivos estáticos
-# ---------------------------------------------------------------
 STATIC_URL = "static/"
 
-# ---------------------------------------------------------------
+
 # Chave primária padrão (resolve os warnings W042)
-# ---------------------------------------------------------------
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
-# ---------------------------------------------------------------
-# Autenticação — redirecionamentos
-# ---------------------------------------------------------------
+
+# Autenticação (redirecionamentos)
 LOGIN_URL = "login"
 LOGIN_REDIRECT_URL = "catalogo"
 LOGOUT_REDIRECT_URL = "login"
