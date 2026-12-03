@@ -15,9 +15,8 @@ from .services import (
 )
 
 
-# ============================================================
+
 # Views acessíveis a qualquer usuário autenticado
-# ============================================================
 
 class CatalogoView(LoginRequiredMixin, ListView):
     model = Material
@@ -63,9 +62,9 @@ class MeusPedidosView(LoginRequiredMixin, ListView):
         return Pedido.objects.filter(solicitante=self.request.user)
 
 
-# ============================================================
+
 # Views restritas à gerência
-# ============================================================
+
 
 @gerencia_required
 def gerencia_pedidos(request):
